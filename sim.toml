@@ -1,0 +1,73 @@
+plugin_type = "SunrisePermsPlugin"
+
+[[cases]]
+name = "lifecycle_and_commands"
+actions = [
+    "join TestPlayer",
+    "grant_perm TestPlayer sunrise.perms.admin",
+    "cmd TestPlayer /lp creategroup admin 100",
+    "cmd TestPlayer /lp group admin permission set sunrise.perms.admin true",
+    "cmd TestPlayer /lp group admin meta setprefix [Admin]",
+    "cmd TestPlayer /lp user TestPlayer parent add admin",
+    "cmd TestPlayer /lp listgroups",
+    "assert_msg admin",
+    "cmd TestPlayer /lp check TestPlayer sunrise.perms.admin",
+    "assert_msg => true",
+    "cmd TestPlayer /lp group admin info",
+    "assert_msg weight=100",
+    "cmd TestPlayer /lp user TestPlayer info",
+    "assert_msg admin",
+    "reload",
+    "cmd TestPlayer /lp check TestPlayer sunrise.perms.admin",
+    "assert_msg => true",
+    "quit TestPlayer",
+]
+
+[[cases]]
+name = "world_scoped_and_negative_nodes"
+actions = [
+    "join Alice",
+    "grant_perm Alice sunrise.perms.admin",
+    "cmd Alice /lp creategroup worlders 10",
+    "cmd Alice /lp group worlders permission set world.enter true nether",
+    "cmd Alice /lp user Alice parent add worlders",
+    "cmd Alice /lp check Alice world.enter nether",
+    "assert_msg => true",
+    "cmd Alice /lp check Alice world.enter overworld",
+    "assert_msg => undefined",
+    "cmd Alice /lp group worlders permission set world.enter false",
+    "cmd Alice /lp check Alice world.enter nether",
+    "assert_msg => true",
+    "cmd Alice /lp group worlders permission set world.star false nether",
+    "cmd Alice /lp group worlders permission set 'world.*' true nether",
+    "cmd Alice /lp check Alice world.other nether",
+    "assert_msg => true",
+    "cmd Alice /lp user Alice permission set private.node true",
+    "cmd Alice /lp check Alice private.node",
+    "assert_msg => true",
+    "quit Alice",
+]
+
+[[cases]]
+name = "inheritance_weights_and_cycles"
+actions = [
+    "join Bob",
+    "grant_perm Bob sunrise.perms.admin",
+    "cmd Bob /lp creategroup low 1",
+    "cmd Bob /lp creategroup high 50",
+    "cmd Bob /lp group low permission set shared.node true",
+    "cmd Bob /lp group high permission set shared.node false",
+    "cmd Bob /lp user Bob parent add low",
+    "cmd Bob /lp user Bob parent add high",
+    "cmd Bob /lp check Bob shared.node",
+    "assert_msg => false",
+    "cmd Bob /lp group low parent add high",
+    "cmd Bob /lp group low info",
+    "cmd Bob /lp reload",
+    "cmd Bob /lp check Bob shared.node",
+    "assert_msg => false",
+    "cmd Bob /lp deletegroup high",
+    "cmd Bob /lp check Bob shared.node",
+    "assert_msg => true",
+    "quit Bob",
+]
