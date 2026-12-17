@@ -33,7 +33,7 @@ All commands run under `/lp` (aliases `/luckperms`, `/perms`), gated by `sunrise
 - Built against `sunrise-plugin-sdk` 8.1.2 (API 8.0).
 '''
 authors = ["darkliro"]
-license = "MIT"
+license = "PolyForm-Shield-1.0.0"
 homepage = "https://github.com/darkliro/sunrise-perms"
 issues = "https://github.com/darkliro/sunrise-perms/issues"
 icon = "icon.png"
