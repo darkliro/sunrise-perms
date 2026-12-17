@@ -1,0 +1,44 @@
+name = "sunrise-perms"
+summary = "Clean-room LuckPerms-compatible permissions, groups and inheritance plugin for Sunrise."
+description = '''
+# sunrise-perms
+
+A clean-room LuckPerms-compatible permissions plugin for Sunrise servers, with zero upstream Java code.
+
+## Features
+
+- Groups with weight, cycle-safe parent inheritance, prefix/suffix/meta and permission nodes.
+- Users keyed by UUID with cached username, primary group, parent groups and permission nodes.
+- Positive and negative nodes, wildcard matching (`*`, `foo.*`) and optional world scoping.
+- Deterministic resolution: direct user nodes beat inherited groups, higher-weight groups win, more-specific wildcards win, negative nodes win at equal specificity and unresolved checks fail closed.
+- Automatic `default` group (weight 0).
+- State persisted through the SDK `ConfigStore` (`state.json`); no direct filesystem access.
+- `SunrisePermsPlugin` registers `PermsService` (implements `PermissionProvider`) in the SDK `ServiceRegistry`.
+
+## Commands
+
+All commands run under `/lp` (aliases `/luckperms`, `/perms`), gated by `sunrise.perms.admin` or `luckperms.*`.
+
+- `/lp creategroup <name> [weight]` / `/lp deletegroup <name>` / `/lp listgroups`
+- `/lp group <group> permission set <node> [true|false] [world]` / `unset <node> [world]`
+- `/lp group <group> parent add|remove <parent>` / `meta setprefix|setsuffix <value>` / `info`
+- `/lp user <player> parent add|remove|set <group>`
+- `/lp user <player> permission set <node> [true|false] [world]` / `info`
+- `/lp check <player> <node> [world]`
+- `/lp reload`
+
+## Requirements
+
+- Sunrise server with plugin API 0.2.
+- Built against `sunrise-plugin-sdk` 8.1.2 (API 8.0).
+'''
+authors = ["darkliro"]
+license = "MIT"
+homepage = "https://github.com/darkliro/sunrise-perms"
+issues = "https://github.com/darkliro/sunrise-perms/issues"
+icon = "icon.png"
+categories = ["management", "library"]
+
+[[screenshots]]
+path = "overview.png"
+caption = "sunrise-perms overview"
